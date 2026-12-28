@@ -32,10 +32,11 @@ h2{margin:0 0 4px;font-size:24px;line-height:1.2;font-weight:600}
 </main>
 <script src="interactivos/lista.js"></script>
 <script>
-for(const {carpeta,titulo,pregunta,color} of INTERACTIVOS){
+for(const {carpeta,titulo,pregunta,color,tinta} of INTERACTIVOS){
   const li=document.createElement('li'),a=document.createElement('a'),img=document.createElement('img'),div=document.createElement('div'),h=document.createElement('h2'),p=document.createElement('p');
   a.href=`interactivos/${carpeta}/index.html`;
   a.style.setProperty('--c',color);
+  if(tinta)a.style.color=tinta;
   img.src=`interactivos/${carpeta}/portada.png`;
   img.alt='';
   h.textContent=titulo;

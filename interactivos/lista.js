@@ -1,4 +1,5 @@
 const INTERACTIVOS=[
+  {carpeta:'torre-de-jenga',titulo:'La torre de Jenga',pregunta:'¿Cuántos colores se necesitan para pintarla?',color:'#ffd400',tinta:'#111111'},
   {carpeta:'contrasena-del-celular',titulo:'La contraseña del celular',pregunta:'Cinco intentos fallidos. ¿Cuál es la contraseña?',color:'#10213f'},
   {carpeta:'circulo-en-el-recreo',titulo:'Círculo en el recreo',pregunta:'¿Cuántas niñas y niños forman la ronda?',color:'#1f5b37'},
   {carpeta:'una-hora-especial',titulo:'Una hora especial',pregunta:'¿Cuándo desaparecen el 0, el 1 y el 2 del reloj?',color:'#0d4650'},
