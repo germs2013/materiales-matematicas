@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Círculo en el recreo</title>
+<meta name="claude:search" content="Interactivo de matemáticas en español: un círculo de niñas y niños tomados de la mano en el recreo, vista de tres cuartos. El alumno agrega o quita niños en cada uno de los tres arcos entre Vero, Ian y Valentina, y escribe cuántos son en total. Al comprobar, la respuesta se pone verde o roja. Acertijo de izquierda y derecha en un círculo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--grass:#4f9d4a;--band:#1f5b37;--gold:#ffd23f;--ok:#15753f;--bad:#c4122f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--grass);color:#fff;font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,p{margin:0}
+.in{max-width:1000px;margin:auto;padding-inline:max(16px,4vw)}
+b.n{padding:0 6px;border-radius:6px;color:#fff;white-space:nowrap}
+.ian{background:#1c7ed6}.vero{background:#e8457f}.val{background:#9c1fb8}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--band);padding-block:24px 22px}
+h1{color:var(--gold);font-size:clamp(28px,5vw,40px);line-height:1.1;font-weight:600;margin-bottom:8px}
+header p{line-height:1.65;max-width:44em}
+</style>
+<header><div class="in">
+<h1>Círculo en el recreo</h1>
+<p>Un grupo de niñas y niños forma un círculo. <b class="n ian">Ian</b> es el cuarto a la izquierda de <b class="n vero">Vero</b> y <b class="n val">Valentina</b> es la tercera a la derecha de <b class="n vero">Vero</b>. Entre <b class="n ian">Ian</b> y <b class="n val">Valentina</b> hay la misma cantidad de niñas y niños por un lado del círculo que por el otro. ¿Cuántos son en total?</p>
+</div></header>
+
+<style>
+main.in{display:grid;gap:8px 48px;padding-block:8px 40px;align-items:center}
+@media(min-width:820px){main.in{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+#box{position:relative;width:100%;max-width:520px;margin:auto auto 12px}
+#fig{display:block;width:100%}
+.pair{position:absolute;width:14.4%;aspect-ratio:2;transform:translate(-50%,-50%);border-radius:999px;padding:1.4%;display:flex;justify-content:space-between;align-items:center}
+.pair button{position:relative;height:100%;aspect-ratio:1;border-radius:50%;border:0;padding:0;background:#fff;color:#1f2b1f;font:600 clamp(14px,3.6vw,19px)/1 Lexend,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.pair button::before{content:"";position:absolute;inset:-10px -4px}
+.pair button:disabled{color:#b8c2b8;cursor:default}
+.pair button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+<main class="in">
+<div id="box">
+<svg id="fig" viewBox="0 0 390 370" role="img" aria-label="Ronda de niñas y niños"></svg>
+<div class="pair" style="left:9.2%;top:81.6%;background:linear-gradient(90deg,#1c7ed6 50%,#e8457f 50%)"><button data-arc="a" data-d="-1" aria-label="Quitar a alguien entre Ian y Vero">−</button><button data-arc="a" data-d="1" aria-label="Agregar a alguien entre Ian y Vero">+</button></div>
+<div class="pair" style="left:90.8%;top:81.6%;background:linear-gradient(90deg,#e8457f 50%,#9c1fb8 50%)"><button data-arc="b" data-d="-1" aria-label="Quitar a alguien entre Vero y Valentina">−</button><button data-arc="b" data-d="1" aria-label="Agregar a alguien entre Vero y Valentina">+</button></div>
+<div class="pair" style="left:61.5%;top:8.4%;background:linear-gradient(90deg,#1c7ed6 50%,#9c1fb8 50%)"><button data-arc="c" data-d="-1" aria-label="Quitar a alguien entre Ian y Valentina">−</button><button data-arc="c" data-d="1" aria-label="Agregar a alguien entre Ian y Valentina">+</button></div>
+</div>
+
+<style>
+#f{background:#fff;color:var(--band);border-radius:20px;padding:20px 22px;display:grid;gap:12px;text-align:center;width:100%;max-width:400px;margin:auto}
+#f label{font-weight:600;font-size:18px}
+#row{display:flex;gap:10px;align-items:center;justify-content:center;font-size:18px}
+#ans{width:96px;height:56px;text-align:center;font:600 26px Lexend,system-ui,sans-serif;border:2px solid var(--band);border-radius:12px;background:#fff;color:var(--band)}
+#ans.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+#ans.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+#f button{min-height:50px;border:0;border-radius:12px;background:var(--band);color:#fff;font:600 18px Lexend,system-ui,sans-serif;cursor:pointer}
+#f :focus-visible{outline:3px solid #d88345;outline-offset:3px}
+#msg{font-size:16px;color:#1f2b1f}
+#msg:empty{display:none}
+</style>
+<form id="f">
+<label for="ans">En el grupo hay</label>
+<div id="row"><input id="ans" type="text" inputmode="numeric" enterkeyhint="go" autocomplete="off" placeholder="?"><span>en total</span></div>
+<button type="submit">Comprobar</button>
+<p id="msg" role="status"></p>
+</form>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i),fig=$('fig'),ans=$('ans'),msg=$('msg');
+const MAX=7,SOL=14,cx=195;
+const PROT={vero:['#f06595','#8d5a3b','#3b2316','g'],ian:['#1c7ed6','#c98c62','#1d1410','b'],val:['#9c1fb8','#b97c55','#5a2f17','g']};
+let arcs={a:1,b:1,c:1};
+
+function ring(){
+  const L=[['vero']];
+  for(let i=0;i<arcs.a;i++)L.push(['otro',i%2?'b':'g']);
+  L.push(['ian']);
+  for(let i=0;i<arcs.c;i++)L.push(['otro',i%2?'g':'b']);
+  L.push(['val']);
+  for(let i=arcs.b-1;i>=0;i--)L.push(['otro',i%2?'b':'g']);
+  return L;
+}
+function draw(){
+  const L=ring(),n=L.length,k=Math.max(.62,Math.min(1,12/n)),rx=n<5?74:Math.max(96,Math.min(150,10.7*n)),ry=rx*2/3,cy=312-ry;
+  const K=L.map(([who,t],i)=>{
+    const a=Math.PI/2+i*2*Math.PI/n,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);
+    const [d,sk,h,g]=PROT[who]||['#f76707','#d9a27a','#3b2316',t];
+    return{who,a,x,y,d,sk,h,g,c:k*(.9+.3*(y-cy+ry)/(2*ry))};
+  });
+  const sh=(q,s)=>[q.x+s*12*q.c,q.y-38*q.c];
+  let o=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#e9f5e1" stroke-width="4" stroke-dasharray="12 9"/>`;
+  for(const i of K.map((_,i)=>i).sort((p,q)=>K[p].y-K[q].y)){
+    const q=K[i];
+    if(n>1)for(const j of[(i+n-1)%n,(i+1)%n]){
+      const r=K[j],s=r.x>q.x?1:-1,[ax,ay]=sh(q,s),[bx,by]=sh(r,-s),mx=(ax+bx)/2,my=(ay+by)/2+6*q.c;
+      o+=`<path d="M${ax} ${ay}L${mx} ${my}" stroke="${q.sk}" stroke-width="${6*q.c}" stroke-linecap="round"/><circle cx="${mx}" cy="${my}" r="${3.6*q.c}" fill="${q.sk}"/>`;
+    }
+    o+=`<g transform="translate(${q.x} ${q.y}) scale(${q.c})"><ellipse cy="2" rx="18" ry="5" fill="#2f6b2c" opacity=".35"/><rect x="-9" y="-16" width="7" height="16" rx="3" fill="${q.sk}"/><rect x="2" y="-16" width="7" height="16" rx="3" fill="${q.sk}"/>`;
+    o+=q.g==='g'?`<path d="M-12 -42h24l7 28h-38z" fill="${q.d}"/>`:`<rect x="-13" y="-42" width="26" height="22" rx="5" fill="${q.d}"/><rect x="-11" y="-21" width="22" height="8" rx="2" fill="#3a4a6b"/>`;
+    o+=`<circle cy="-54" r="13" fill="${q.sk}"/>`;
+    const buns=q.g==='g'?`<circle cx="-15" cy="-56" r="5.5" fill="${q.h}"/><circle cx="15" cy="-56" r="5.5" fill="${q.h}"/>`:'';
+    if(Math.sin(q.a)<.4){
+      const dx=-7*Math.cos(q.a);
+      o+=buns+`<path d="M-13 -55a13 13 0 0 1 26 0q-13 -8 -26 0z" fill="${q.h}"/>`;
+      if(q.who!=='otro')o+=`<circle cx="${dx-4.5}" cy="-52" r="2" fill="#1d1410"/><circle cx="${dx+4.5}" cy="-52" r="2" fill="#1d1410"/><path d="M${dx-3.5} -47q3.5 3 7 0" fill="none" stroke="#1d1410" stroke-width="1.6" stroke-linecap="round"/><circle cx="${dx-8}" cy="-48" r="2.2" fill="#ff8fab" opacity=".8"/><circle cx="${dx+8}" cy="-48" r="2.2" fill="#ff8fab" opacity=".8"/>`;
+    }else{
+      o+=buns+`<circle cy="-54" r="13.5" fill="${q.h}"/>`;
+      if(q.who!=='otro'&&q.g==='g')o+=`<path d="M-6 -66l6 4 6-4v8l-6-4-6 4z" fill="#fff"/>`;
+    }
+    o+='</g>';
+  }
+  const ch='fill="none" stroke="#f4fbef" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"';
+  o+=`<g aria-hidden="true"><path d="M170 340Q132 350 94 333" ${ch}/><path d="M106 327L92 332L101 344" ${ch}/><path d="M220 340Q258 350 296 333" ${ch}/><path d="M284 327L298 332L289 344" ${ch}/><g font-family="Lexend, sans-serif" font-weight="600" font-size="14" fill="#f4fbef" text-anchor="middle"><text x="126" y="364">izquierda</text><text x="264" y="364">derecha</text></g></g>`;
+  fig.innerHTML=o;
+  fig.setAttribute('aria-label',`Ronda de ${n} niñas y niños tomados de la mano. Entre Ian y Vero hay ${arcs.a}, entre Vero y Valentina hay ${arcs.b} y entre Valentina e Ian hay ${arcs.c}.`);
+  for(const b of document.querySelectorAll('.pair button')){
+    const v=arcs[b.dataset.arc]+Number(b.dataset.d);
+    b.disabled=v<0||v>MAX;
+  }
+  save();
+}
+function check(){
+  if(!ans.value){ans.className='';msg.textContent='Escribe cuántos son en total.';return ans.focus()}
+  const v=Number(ans.value);
+  ans.className=v===SOL?'ok':'bad';
+  msg.textContent=v===SOL?'¡Correcto! Son 14 en total.':v===SOL-1||v===SOL+1?'Muy cerca. Revisa si contaste bien a Vero, a Ian y a Valentina.':'Todavía no. Arma la ronda con los botones y revisa cada condición.';
+  if(v===SOL)ans.blur();
+  save();
+}
+function save(){window.claude?.hot?.snapshot(()=>({arcs,ans:ans.value}))}
+
+document.querySelectorAll('.pair button').forEach(b=>b.addEventListener('click',()=>{
+  const v=arcs[b.dataset.arc]+Number(b.dataset.d);
+  if(v>=0&&v<=MAX){arcs[b.dataset.arc]=v;draw()}
+}));
+ans.addEventListener('input',()=>{ans.value=ans.value.replace(/\D/g,'').slice(0,2);ans.className='';msg.textContent='';save()});
+ans.addEventListener('focus',()=>{if(ans.className==='bad')ans.select()});
+$('f').addEventListener('submit',e=>{e.preventDefault();check()});
+const start=d=>{if(d?.arcs)arcs=d.arcs;ans.value=d?.ans??'';draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La contraseña del celular</title>
+<meta name="claude:search" content="Interactivo de lógica en español: una pantalla de bloqueo de celular con cinco intentos fallidos como notificaciones, cada uno con iconos que cuentan cuántos dígitos están en su lugar o en otro lugar. El alumno escribe una contraseña de tres dígitos en el teclado; el celular se desbloquea o vibra, con intentos limitados. Acertijo tipo Mastermind.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600&display=swap">
+<style>
+:root{color-scheme:dark;--ok:#1f9d55;--mid:#e8a317;--off:#d5d9e0;--bad:#ff5a6e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#0a1529;color:#fff;font:16px/1.45 Lexend,system-ui,sans-serif;display:flex;justify-content:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#phone{--bg:#10213f;--b1:#1b3a6b;--b2:#17305a;position:relative;width:100%;max-width:430px;min-height:100%;overflow-x:clip;background:var(--bg);padding:22px 20px 20px;display:flex;flex-direction:column;align-items:center;gap:10px}
+@media(min-width:600px){#open{position:absolute}body{align-items:center;padding:24px}#phone{min-height:0;height:min(860px,calc(100vh - 48px));overflow:hidden;border-radius:40px;border:10px solid #050b17}}
+.blob{position:absolute;border-radius:50%;pointer-events:none;transition:background .3s}
+#phone.rosa{--bg:#8a1f5c;--b1:#a8327a;--b2:#9c2a6c}
+#phone{transition:background .3s}
+#theme{position:absolute;top:12px;right:12px;display:flex;gap:10px;padding:4px;border-radius:999px;background:#00000033;z-index:2}
+#theme button{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
+#theme button[aria-pressed=true]{border-color:#fff}
+#theme button::after{content:"";position:absolute;inset:-11px -6px}
+#theme button{position:relative}
+#phone>*:not(.blob):not(#open):not(#theme){position:relative;flex-shrink:0}
+h1{margin:0;font-size:22px;font-weight:600;text-align:center}
+#intro{margin:0;font-size:14px;color:#c9d4ea;text-align:center;max-width:30em}
+#lock{width:26px;height:26px}
+#dots{display:flex;gap:18px;margin:4px 0}
+#dots span{width:16px;height:16px;border-radius:50%;border:2px solid #fff;transition:background .15s}
+#dots span.on{background:#fff}
+#dots.bad span{border-color:var(--bad);background:var(--bad)}
+#dots.good span{border-color:var(--ok);background:var(--ok)}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+#legend{display:flex;gap:14px;font-size:13px;flex-wrap:wrap;justify-content:center}
+#legend span{display:flex;align-items:center;gap:6px}
+i.c{display:inline-flex;width:20px;height:20px;border-radius:50%;align-items:center;justify-content:center;flex:none}
+i.c svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+i.c.ok{background:var(--ok)}
+i.c.mid{background:#c47f00}
+.chip{display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:16px}
+.none{font-size:14px;color:#5a6478}
+#clues{list-style:none;margin:0;padding:0;width:200px;display:flex;flex-direction:column;gap:6px}
+#clues li{display:flex;align-items:center;justify-content:flex-start;gap:18px;padding:6px 14px;border-radius:14px;background:#f4f6fb;color:#10213f}
+#clues b{font-size:20px;letter-spacing:4px;width:62px;margin-left:12px}
+#clues li>span{display:flex;gap:12px}
+#msg{min-height:2.9em;margin:0;text-align:center;font-size:15px;color:#e3e9f6}
+#pad{display:grid;grid-template-columns:repeat(3,64px);gap:8px 26px;margin-top:auto}
+#pad button{width:64px;height:64px;border-radius:50%;border:0;background:#ffffff26;color:#fff;font:300 30px Lexend,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+#pad button:active{background:#ffffff4d}
+#pad #del{background:transparent;font-size:15px;font-weight:400}
+#pad button:disabled{opacity:.35;cursor:default}
+button:focus-visible{outline:3px solid #8fb4ff;outline-offset:3px}
+#open{position:fixed;inset:0;z-index:5;background:#0f3d2b;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px;text-align:center}
+#open.show{display:flex}
+#open h2{margin:0;font-size:30px;font-weight:600}
+#open p{margin:0;color:#d4f1e2;max-width:22em}
+#again{min-height:48px;padding:0 22px;border-radius:24px;border:0;background:#fff;color:#0f3d2b;font:600 16px Lexend,system-ui,sans-serif;cursor:pointer}
+</style>
+<main id="phone">
+<div class="blob" style="left:-80px;top:380px;width:320px;height:320px;background:var(--b1)"></div>
+<div class="blob" style="right:-120px;top:-60px;width:300px;height:300px;background:var(--b2)"></div>
+<div id="theme" role="group" aria-label="Color de fondo"><button type="button" data-t="" aria-label="Fondo azul" style="background:#1b3a6b"></button><button type="button" data-t="rosa" aria-label="Fondo rosa" style="background:#d94a9a"></button></div>
+<svg id="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+<h1>¿Cuál es la contraseña?</h1>
+<p id="intro">Alguien intentó desbloquear este celular cinco veces. Junto a cada intento se indica cuántos números acertó, pero no cuáles.</p>
+<div id="dots" role="img" aria-label="Contraseña vacía"><span></span><span></span><span></span></div>
+<div id="legend"><span><i class="c ok"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></i>Correcto, en su lugar</span><span><i class="c mid"><svg viewBox="0 0 16 16"><path d="M3 5.5h9l-2.5-2.5M13 10.5H4l2.5 2.5"/></svg></i>Correcto, en otro lugar</span></div>
+<ul id="clues"></ul>
+<p id="msg" role="status"></p>
+<div id="pad"></div>
+<section id="open" aria-live="polite">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>
+<h2>¡Desbloqueado!</h2>
+<p id="otext"></p>
+<button id="again" type="button">Bloquear de nuevo</button>
+</section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const CLUES=[['419',1,0,'un número correcto, en su lugar'],['738',0,1,'un número correcto, fuera de lugar'],['053',0,1,'un número correcto, fuera de lugar'],['547',0,0,'ningún número correcto'],['981',0,2,'dos números correctos, fuera de lugar']];
+const score=(g,c)=>{let ok=0,mid=0;for(let i=0;i<3;i++){if(g[i]===c[i])ok++;else if(c.includes(g[i]))mid++}return[ok,mid]};
+const SOLS=[];for(let n=0;n<1000;n++){const c=String(n).padStart(3,'0');if(new Set(c).size===3&&CLUES.every(([g,o,m])=>{const[a,b]=score(g,c);return a===o&&b===m}))SOLS.push(c)}
+const TRIES=3,WAIT=20;
+let code='',bad=0,until=0,found=[],timer=null,busy=false;
+const dots=$('dots'),msg=$('msg'),pad=$('pad');
+
+$('clues').innerHTML=CLUES.map(([g,o,m,t])=>`<li aria-label="Intento ${g}: ${t}"><b>${g}</b><span aria-hidden="true">${o||m?(o?`<span class="chip"><i class="c ok"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></i>${o}</span>`:'')+(m?`<span class="chip"><i class="c mid"><svg viewBox="0 0 16 16"><path d="M3 5.5h9l-2.5-2.5M13 10.5H4l2.5 2.5"/></svg></i>${m}</span>`:''):'<span class="none">ninguno</span>'}</span></li>`).join('');
+for(const k of['1','2','3','4','5','6','7','8','9','','0','del']){
+  if(!k){pad.append(document.createElement('span'));continue}
+  const b=document.createElement('button');
+  b.type='button';
+  if(k==='del'){b.id='del';b.textContent='Borrar'}else{b.textContent=k;b.dataset.k=k}
+  b.addEventListener('click',()=>k==='del'?erase():press(k));
+  pad.append(b);
+}
+
+function paint(){
+  [...dots.children].forEach((s,i)=>s.classList.toggle('on',i<code.length));
+  dots.setAttribute('aria-label',`${code.length} de 3 números escritos`);
+  const locked=Date.now()<until;
+  for(const b of pad.querySelectorAll('button'))b.disabled=locked||busy;
+}
+function press(k){
+  if(busy||Date.now()<until||code.length>=3)return;
+  code+=k;paint();
+  if(code.length===3){busy=true;paint();setTimeout(check,250)}
+}
+function erase(){if(!busy&&code){code=code.slice(0,-1);paint()}}
+function check(){
+  const c=code;
+  if(SOLS.includes(c)){
+    dots.className='good';
+    setTimeout(()=>{
+      const nuevo=!found.includes(c);
+      if(nuevo)found.push(c);
+      bad=0;
+      $('otext').textContent=found.length<SOLS.length
+        ?`La contraseña ${c} funciona… pero hay otra contraseña que también cumple las cinco pistas. ¿La encuentras?`
+        :nuevo?`¡Encontraste las ${SOLS.length} contraseñas que cumplen las pistas: ${found.join(' y ')}!`:`Esa ya la habías encontrado. Las dos contraseñas son ${found.join(' y ')}.`;
+      $('again').textContent=found.length<SOLS.length?'Buscar la otra':'Bloquear de nuevo';
+      $('open').classList.add('show');$('again').focus();
+      reset();save();
+    },500);
+    return;
+  }
+  bad++;
+  dots.className='bad';
+  dots.classList.remove('shake');void dots.offsetWidth;dots.classList.add('shake');
+  navigator.vibrate?.(200);
+  if(bad>=TRIES){until=Date.now()+WAIT*1000;bad=0;tick()}
+  else msg.textContent=`Contraseña incorrecta. Te ${TRIES-bad===1?'queda 1 intento':`quedan ${TRIES-bad} intentos`}.`;
+  setTimeout(()=>{reset();paint()},600);
+}
+function reset(){code='';busy=false;dots.className='';paint()}
+function tick(){
+  clearInterval(timer);
+  const run=()=>{
+    const s=Math.ceil((until-Date.now())/1000);
+    if(s>0)msg.textContent=`Demasiados intentos. Espera ${s} s y piensa bien en las pistas.`;
+    else{clearInterval(timer);msg.textContent='Ya puedes intentarlo de nuevo.';paint()}
+  };
+  run();timer=setInterval(run,1000);paint();
+}
+$('again').addEventListener('click',()=>{$('open').classList.remove('show');msg.textContent='';pad.querySelector('button').focus()});
+addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||$('open').classList.contains('show'))return;
+  if(/^\d$/.test(e.key))press(e.key);
+  else if(e.key==='Backspace'){e.preventDefault();erase()}
+});
+function setTheme(t){$('phone').className=t;for(const b of document.querySelectorAll('#theme button'))b.setAttribute('aria-pressed',b.dataset.t===t);try{localStorage.setItem('fondo',t)}catch(e){}}
+document.querySelectorAll('#theme button').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.t)));
+let t0='';try{t0=localStorage.getItem('fondo')||''}catch(e){}
+setTheme(t0);
+function save(){window.claude?.hot?.snapshot(()=>({found}))}
+const start=d=>{found=d?.found??[];paint()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>

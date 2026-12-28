@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pino de sumas</title>
+<meta name="claude:search" content="Interactivo navideño de matemáticas en español: un pino de navidad donde cada esfera es la suma de las dos de abajo. El alumno toca una esfera, escribe el número que cree que va ahí y se pone verde si acertó o roja si no, hasta encontrar el número de la estrella. Fondo rojo, pino verde, esferas doradas y blancas. También conocido como pirámide numérica o muro de sumas.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#a5152b,#4d0a17);--ink:#fff6e3;--dark:#2b1608;--gold:#f6c445;--snow:#fffaf0;--pine:#0f5a35;--pine2:#0a4227;--ok:#1f8f47;--bad:#d8142c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(circle,#fff6e366 2px,#0000 2.5px) 0 0/90px 110px,radial-gradient(circle,#fff6e340 3px,#0000 3.5px) 40px 60px/130px 150px,var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1060px;margin:auto;padding:24px max(16px,4vw);display:grid;gap:12px 48px}
+h1{font-weight:600;color:var(--gold);font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 10px}
+p{margin:0;max-width:60ch}
+h1,p{background:var(--bg)}
+@media(min-width:860px){main{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start;padding-top:48px}#box{grid-row:1/3;grid-column:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Pino de sumas</h1>
+<p>Cada esfera es la suma de las dos que tiene justo debajo. Encuentra el número que va en la estrella.</p>
+</header>
+
+<style>
+#box{position:relative;width:100%;max-width:560px;margin:auto;container-type:inline-size}
+#fig{display:block;width:100%;overflow:visible}
+#box input{position:absolute;width:12.8%;height:13.5%;transform:translate(-50%,-50%);margin:0;padding:0;border:0;border-radius:50%;background:none;outline:none;color:var(--dark);caret-color:currentColor;text-align:center;font:600 max(16px,4.7cqw) Lexend,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#box input.ok,#box input.bad{color:#fff;padding-bottom:2cqw}
+#fig line{stroke:var(--gold);stroke-width:3;opacity:.65}
+#fig .tier{fill:var(--pine)}
+#fig .shade{fill:var(--pine2)}
+#fig .b{fill:var(--snow);stroke:var(--snow);stroke-width:3}
+#fig .given .b{fill:var(--gold);stroke:var(--gold)}
+#fig .ok .b{fill:var(--ok)}
+#fig .bad .b{fill:var(--bad)}
+#fig .star .b{stroke:var(--gold);stroke-width:6;stroke-linejoin:round}
+#fig .sel .b{stroke:var(--gold);stroke-width:9}
+#fig .cap{fill:#c98f1c}
+#fig text{font:600 27px Lexend,system-ui,sans-serif;fill:var(--dark);text-anchor:middle;dominant-baseline:central}
+#fig text.mark{fill:#fff;font:700 15px Lexend,system-ui,sans-serif}
+#fig .halo{fill:none}
+#fig .hint .halo{stroke:#fff;stroke-width:4;stroke-dasharray:4 7}
+</style>
+<div id="box"><svg id="fig" viewBox="-40 -30 580 550" role="group" aria-label="Pino con una estrella y catorce esferas en cuatro renglones">
+<defs><radialGradient id="glow" cx=".35" cy=".3" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#3a1500" stop-opacity=".38"/></radialGradient></defs>
+<ellipse cx="250" cy="508" rx="270" ry="20" fill="#fffaf0"/>
+<rect x="222" y="450" width="56" height="58" fill="#6b3d1e"/><rect x="222" y="450" width="56" height="26" fill="#472611"/>
+</svg></div>
+
+<style>
+#msg{min-height:4.5em;font-weight:600;margin-bottom:8px}
+button{font:600 18px Lexend,system-ui,sans-serif;min-height:48px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(2px)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#acts{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;max-width:440px;margin-top:8px}
+#acts button{font-size:16px}
+#check{background:var(--gold);border-color:var(--gold);color:var(--dark)}
+</style>
+<form id="f">
+<p id="msg" role="status"></p>
+<div id="acts"><button id="check" type="submit">Comprobar</button><button id="help" type="button">Pista</button><button id="reset" type="button">Reiniciar</button></div>
+</form>
+</main>
+
+<script>
+{
+const given={'2,2':22,'3,0':13,'3,3':11,'4,0':8,'4,1':5,'4,4':3};
+const TOP='0,0',N=5,ns='http://www.w3.org/2000/svg';
+const fig=document.getElementById('fig'),msg=document.getElementById('msg'),box=document.getElementById('box');
+const keys=[],trios=[];
+for(let r=0;r<N;r++)for(let i=0;i<=r;i++){
+  keys.push(`${r},${i}`);
+  if(r<N-1)trios.unshift([`${r},${i}`,`${r+1},${i}`,`${r+1},${i+1}`]);
+}
+const missing=(v,t)=>t.filter(k=>v[k]===undefined);
+const fill=(v,[p,a,b],k)=>k===p?v[a]+v[b]:v[p]-v[k===a?b:a];
+const sol={...given};
+for(let go=true;go;){
+  go=false;
+  for(const t of trios){const m=missing(sol,t);if(m.length===1){sol[m[0]]=fill(sol,t,m[0]);go=true}}
+}
+
+const START='Elige una esfera vacía y escribe el número que crees que va ahí.';
+let val={},sel=null,hint=null,text=START,judged=new Set();
+const all=()=>({...given,...val});
+const el=(n,a,p)=>{const e=document.createElementNS(ns,n);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e};
+const pos=k=>{const[r,i]=k.split(',').map(Number);return[250+(i-r/2)*100,46+r*90]};
+
+for(let r=N-1;r>0;r--){
+  const y=46+r*90,top=50*r-22,w=50*r+80;
+  const d=(dy,c)=>el('path',{class:c,d:`M${250-top} ${y-72}L${250+top} ${y-72}Q${250+top+30} ${y+10} ${250+w} ${y+44+dy}Q250 ${y+68+dy} ${250-w} ${y+44+dy}Q${250-top-30} ${y+10} ${250-top} ${y-72}Z`},fig);
+  if(r<N-1)d(9,'shade');
+  d(0,'tier');
+}
+const star=R=>'M'+[...Array(10)].map((_,i)=>{const q=i%2?R*.58:R,a=i*Math.PI/5;return`${(q*Math.sin(a)).toFixed(1)} ${(-q*Math.cos(a)).toFixed(1)}`}).join('L')+'Z';
+trios.forEach(t=>[1,2].forEach(j=>{const[x1,y1]=pos(t[0]),[x2,y2]=pos(t[j]);el('line',{x1,y1,x2,y2},fig)}));
+const nodes={};
+for(const k of keys){
+  const[x,y]=pos(k),free=!(k in given);
+  const g=el('g',{transform:`translate(${x} ${y})`},fig);
+  if(k===TOP){
+    el('path',{d:star(78),class:'halo'},g);
+    el('path',{d:star(62),class:'b'},g);
+  }else{
+    el('circle',{r:45,class:'halo'},g);
+    el('rect',{x:-8,y:-45,width:16,height:12,rx:3,class:'cap'},g);
+    el('circle',{r:36,class:'b'},g);
+    el('circle',{r:36,fill:'url(#glow)'},g);
+    el('ellipse',{cx:-18,cy:-21,rx:8,ry:4,transform:'rotate(-42 -18 -21)',fill:'#fff',opacity:.75},g);
+  }
+  const t=el('text',{y:1},g),m=el('text',{y:23,class:'mark','aria-hidden':true},g);
+  nodes[k]={g,t,m};
+  if(!free)continue;
+  g.setAttribute('aria-hidden',true);
+  const f=document.createElement('input');
+  Object.assign(f,{id:'c'+k.replace(',','-'),type:'text',inputMode:'numeric',enterKeyHint:'go',autocomplete:'off'});
+  f.setAttribute('form','f');
+  f.style.left=(x+40)/5.8+'%';f.style.top=(y+30)/5.5+'%';
+  f.addEventListener('focus',()=>{sel=k;draw()});
+  f.addEventListener('blur',()=>{if(val[k]!==undefined&&!judged.has(k)){judge(k);draw()}});
+  f.addEventListener('input',()=>{
+    const old=String(val[k]??'');
+    let s=f.value.replace(/\D/g,'');
+    if(judged.has(k)&&s.length>old.length){
+      let p=0;
+      while(p<old.length&&s[p]===old[p])p++;
+      s=s.slice(p,p+s.length-old.length);
+    }
+    put(k,s.slice(0,3));
+  });
+  nodes[k].f=f;
+  box.append(f);
+}
+
+function put(k,s){
+  if(s)val[k]=Number(s);else delete val[k];
+  judged.delete(k);hint=null;
+  text=s?'Presiona Comprobar o Enter para ver si va ahí.':START;
+  draw();
+}
+function judge(k){
+  const a=all(),v=a[k];
+  judged.add(k);hint=null;
+  if(v!==sol[k])text=`El ${v} no va ahí. Inténtalo de nuevo.`;
+  else if(keys.every(q=>a[q]===sol[q]))text=`¡Eso es! Completaste el pino y en la estrella va el ${sol[TOP]}.`;
+  else text=k===TOP?`¡Sí! En la estrella va el ${v}. Completa el pino para demostrarlo.`:`¡Bien! El ${v} va ahí.`;
+}
+function check(){
+  if(!sel)text='Primero elige una esfera vacía.';
+  else if(val[sel]===undefined)text='Escribe un número en el lugar que elegiste.';
+  else judge(sel);
+  draw();
+  if(sel&&val[sel]===sol[sel])nodes[sel].f.blur();
+}
+function help(){
+  const a=all(),sure={};
+  for(const k of keys)if(a[k]===sol[k])sure[k]=a[k];
+  hint=trios.find(t=>missing(sure,t).length===1)??null;
+  if(hint){
+    const m=missing(sure,hint)[0];
+    text=(a[m]===undefined?'Fíjate en los tres adornos marcados. ':'Revisa los tres adornos marcados. ')+(m===hint[0]
+      ?'Ya conoces los dos de abajo.'
+      :'Ya conoces el de arriba y uno de los de abajo. ¿Qué número completa la suma?');
+  }else text='Ya no necesitas pistas: el pino está completo.';
+  draw();
+}
+function draw(){
+  const a=all();
+  for(const k of keys){
+    const{g,t,m,f}=nodes[k],v=a[k],res=judged.has(k)?(v===sol[k]?'ok':'bad'):'',[r,i]=k.split(',').map(Number);
+    if(f){
+      const s=String(v??'');
+      if(f.value!==s)f.value=s;
+      f.className=res;f.readOnly=res==='ok';
+    }else t.textContent=v;
+    m.textContent=res&&(res==='ok'?'✓':'✗');
+    g.setAttribute('class',[!f&&'given',k===TOP&&'star',k===sel&&'sel',res,hint?.includes(k)&&'hint'].filter(Boolean).join(' '));
+    (f??g).setAttribute('aria-label',`${k===TOP?'Estrella':`Renglón ${r+1}, esfera ${i+1}`}: ${v??'vacío'}${res&&(res==='ok'?', correcto':', incorrecto')}`);
+  }
+  if(msg.textContent!==text)msg.textContent=text;
+  window.claude?.hot?.snapshot(()=>({val,text,judged:[...judged]}));
+}
+
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();check()});
+document.getElementById('help').addEventListener('click',help);
+document.getElementById('reset').addEventListener('click',()=>{val={};judged.clear();sel=null;hint=null;text=START;draw()});
+const start=d=>{if(d?.val){val=d.val;text=d.text;judged=new Set(d.judged)}draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
