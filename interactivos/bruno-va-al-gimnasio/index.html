@@ -69,12 +69,22 @@ label{font:400 27px/1.2 var(--t)}
 
 #laboratorio{min-height:100vh;min-height:100svh;background:var(--p)}
 #cuerpo{width:min(390px,100%);margin-block:auto;padding:28px 0 32px;display:grid;gap:40px}
-#barras{width:100%;height:auto;user-select:none;-webkit-user-select:none}
-.carril{cursor:grab;touch-action:none;outline:none}
-.carril:active{cursor:grabbing}
-.carril:focus-visible .guia{stroke-width:7}
-#regresa{cursor:pointer;outline:none}
-#regresa:focus-visible circle{stroke-width:9}
+#barras{padding:0 18px;display:grid;--d:42px}
+.medida{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.medida label{font-size:31px}
+.medida svg{height:38px;width:112px}
+.carril{position:relative;height:60px;border:4px dashed var(--k);border-radius:16px}
+.barra{position:absolute;top:8px;bottom:8px;border:5px solid var(--k);border-radius:7px}
+.c1 .barra{left:6px;right:calc((100% - var(--d))*(1 - var(--v)) + var(--d)/2);background:var(--y)}
+.c2 .barra{right:6px;left:calc((100% - var(--d))*var(--v) + var(--d)/2);background:#fff}
+input[type=range]{-webkit-appearance:none;appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;background:none;outline:none;cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+input[type=range]:active{cursor:grabbing}
+input::-webkit-slider-runnable-track{height:52px;background:none}
+input::-moz-range-track{height:52px;background:none}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:var(--d);height:var(--d);margin-top:5px;border:0;border-radius:50%;background:var(--k)}
+input::-moz-range-thumb{width:var(--d);height:var(--d);border:0;border-radius:50%;background:var(--k)}
+.carril:has(:focus-visible){outline:4px solid var(--k);outline-offset:4px}
+#regresa{justify-self:center;margin:20px 0 4px}
 #ayuda{display:grid;grid-template-columns:122fr 104fr 130fr;gap:4px;align-items:start;padding:0 14px;min-height:206px}
 #botones{display:grid;gap:14px}
 #botones>*{min-height:58px;padding:6px 4px;border:5px solid var(--k);border-radius:18px;background:var(--y);font-size:19px;line-height:1.1;text-align:center;text-decoration:none;display:grid;place-items:center}
@@ -135,13 +145,13 @@ label{font:400 27px/1.2 var(--t)}
 <section id="laboratorio" hidden>
 <h1 class="sr" tabindex="-1">Laboratorio</h1>
 <div id="cuerpo">
-<svg id="barras" viewBox="0 50 390 418">
-<g font-family="Lilita One" font-size="31" text-anchor="middle"><text x="130" y="86">Lleva</text><text x="260" y="86">Le falta</text></g>
-<g class="carril" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Lleva"><rect x="95" y="100" width="70" height="368" fill="transparent"/><rect class="guia" x="102" y="114" width="56" height="348" rx="14" fill="none" stroke="#111" stroke-width="4" stroke-dasharray="11 8"/><rect class="barra" x="113" width="34" rx="6" fill="#ffd400" stroke="#111" stroke-width="5"/><circle class="punto" cx="130" r="17"/></g>
-<g class="carril" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Le falta"><rect x="225" y="100" width="70" height="368" fill="transparent"/><rect class="guia" x="232" y="114" width="56" height="348" rx="14" fill="none" stroke="#111" stroke-width="4" stroke-dasharray="11 8"/><rect class="barra" x="243" width="34" rx="6" fill="#fff" stroke="#111" stroke-width="5"/><circle class="punto" cx="260" r="17"/></g>
-<g id="t1"></g><g id="t2"></g>
-<g id="regresa" role="button" tabindex="0" aria-label="Regresar a 14:58 y 21:32"><circle r="25" fill="#fff" stroke="#111" stroke-width="5"/><path transform="translate(-14.4 -14.4) scale(1.2)" d="M5 4V10H11M5.4 10A7.5 7.5 0 1 1 4.8 14.5" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
-</svg>
+<div id="barras">
+<div class="medida"><label for="lleva">Lleva</label><svg id="t1" aria-hidden="true" viewBox="0 0 258 88"></svg></div>
+<div class="carril c1"><div class="barra"></div><input id="lleva" type="range" min="0" max="2190" step="1" value="898" autocomplete="off"></div>
+<button id="regresa" class="redondo" type="button" aria-label="Regresar a 14:58 y 21:32"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4V10H11M5.4 10A7.5 7.5 0 1 1 4.8 14.5"/></svg></button>
+<div class="medida"><label for="falta">Le falta</label><svg id="t2" aria-hidden="true" viewBox="0 0 258 88"></svg></div>
+<div class="carril c2"><div class="barra"></div><input id="falta" type="range" min="0" max="2190" step="1" value="898" autocomplete="off"></div>
+</div>
 <div id="ayuda">
 <div id="botones"><a href="#problema">Regresar al problema</a><button type="button" data-p="Observa qué pasa en 2 segundos.">Pista 1</button><button type="button" data-p="Observa que los relojes siempre suman lo mismo.">Pista 2</button></div>
 <svg role="img" aria-label="Bruno, el búho" viewBox="-142 -126 284 324"><g transform="translate(0 0) scale(1)"><path d="M-48 166V180Q-48 188 -40 188T-32 182Q-32 188 -24 188T-16 180V166Z" fill="#ffd400" stroke="#111111" stroke-width="6" stroke-linejoin="round"/><path d="M16 166V180Q16 188 24 188T32 182Q32 188 40 188T48 180V166Z" fill="#ffd400" stroke="#111111" stroke-width="6" stroke-linejoin="round"/><path d="M-92 36Q-136 88 -98 146Q-84 130 -78 104ZM92 36Q136 88 98 146Q84 130 78 104Z" fill="#ffd400" stroke="#111111" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M-94 -106Q-62 -78 0 -78Q62 -78 94 -106Q104 -60 100 24Q98 172 0 172Q-98 172 -100 24Q-104 -60 -94 -106Z" fill="#ffffff" stroke="#111111" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M-36 88L-24 100L-12 88M12 88L24 100L36 88M-12 112L0 124L12 112M-38 118L-28 128L-20 120M20 120L28 128L38 118" fill="none" stroke="#111111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-43" cy="-10" r="42" fill="#ffd400" stroke="#111111" stroke-width="6"/><circle cx="-43" cy="-10" r="30" fill="#ffffff"/><circle cx="-33" cy="-22" r="17" fill="#111111"/><circle cx="-28" cy="-28" r="5.5" fill="#ffffff"/><circle cx="43" cy="-10" r="42" fill="#ffd400" stroke="#111111" stroke-width="6"/><circle cx="43" cy="-10" r="30" fill="#ffffff"/><circle cx="53" cy="-22" r="17" fill="#111111"/><circle cx="58" cy="-28" r="5.5" fill="#ffffff"/><path d="M-16 20Q0 12 16 20L0 46Z" fill="#ffd400" stroke="#111111" stroke-width="5" stroke-linejoin="round"/></g></svg>
@@ -198,79 +208,61 @@ f.addEventListener('submit',e=>{
 $('#otra').addEventListener('click',()=>{valor=estado='';$('#aviso').textContent='';pinta();r.focus()});
 pinta();
 
-const INI=898,TOT=2190,A=118,B=458,AMBOS=[0,INI,INI+1,INI+2,TOT],PARADAS=[...AMBOS];
-const barras=$('#barras'),carriles=$$('.carril'),[b1,b2]=$$('.barra'),yDe=t=>B-t/TOT*(B-A);
+const INI=898,TOT=2190,AMBOS=[0,INI,INI+1,INI+2,TOT],PARADAS=[...AMBOS];
 for(let s=INI-7;s>0;s-=7)PARADAS.push(s);
 for(let s=INI+9;s<TOT;s+=7)PARADAS.push(s);
 PARADAS.sort((a,b)=>a-b);
-const paso=t=>PARADAS.reduce((a,b)=>Math.abs(b-t)<Math.abs(a-t)?b:a);
-const PX=(B-A)/TOT,Y0=yDe(INI);
-const lento=d=>{
-  if(d<0)return INI-(d>-4?0:d>-30?(-d-4)*30/26:-d)/PX;
-  if(d<25)return INI+(d<7?0:d<16?1:2);
-  return INI+2+(d<80?(d-25)*80/55:d)/PX;
-};
-const enY=y=>paso(lento(Y0-y));
-const centro=s=>{
-  const ys=[];
-  for(let y=A;y<=B;y+=.25)if(enY(y)===s)ys.push(y);
-  return ys.length?ys[ys.length>>1]:yDe(s);
-};
+const rangos=$$('input[type=range]'),barras=$('#barras');
 const txt=s=>[s/60|0,s%60].map(n=>String(n).padStart(2,'0')).join(':');
 let t=INI,cuadro=0;
-function mueve(v,y=yDe(v)){
-  t=v;
-  b1.setAttribute('y',y);b1.setAttribute('height',Math.max(0,B-8-y));
-  b2.setAttribute('y',A+8);b2.setAttribute('height',Math.max(0,y-A-8));
-  $$('.punto').forEach(p=>p.setAttribute('cy',y));
-  [[v,13],[TOT-v,297]].forEach(([s,x],i)=>{
-    const g=$('#t'+(i+1));
-    g.setAttribute('transform',`translate(${x} ${y-13.6}) scale(.31)`);
-    const oculto=i&&!AMBOS.includes(v),h=oculto?'--:--':txt(s);
-    if(g.dataset.t!==h)g.innerHTML=hora(g.dataset.t=h);
-    const c=carriles[i];
-    c.setAttribute('aria-valuemin',0);c.setAttribute('aria-valuemax',TOT);c.setAttribute('aria-valuenow',s);c.setAttribute('aria-valuetext',oculto?'Apagado':txt(s));
-  });
+function tiempo(v){
+  const px=(v-INI)/TOT*(rangos[0].clientWidth-42);
+  if(px>=-4&&px<16)return INI+(px<4?0:px<10?1:2);
+  return PARADAS.reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a);
 }
-const yPuntero=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(barras.getScreenCTM().inverse()).y;
-for(const c of carriles){
-  let dif=null;
-  const arrastra=e=>{if(dif!==null)mueve(enY(yPuntero(e)-dif))};
-  c.addEventListener('pointerdown',e=>{
-    if(e.button)return;
+function escribe(id,h){
+  const g=$(id);
+  if(g.dataset.t!==h)g.innerHTML=hora(g.dataset.t=h);
+}
+function muestra(v,s=tiempo(v)){
+  t=s;
+  barras.style.setProperty('--v',v/TOT);
+  for(const r of rangos)if(+r.value!==v)r.value=v;
+  const falta=AMBOS.includes(s)?txt(TOT-s):'--:--';
+  escribe('#t1',txt(s));
+  escribe('#t2',falta);
+  rangos[0].setAttribute('aria-valuetext',txt(s));
+  rangos[1].setAttribute('aria-valuetext',falta==='--:--'?'Apagado':falta);
+}
+for(const r of rangos){
+  let desde=t,salto=null,origen=0;
+  r.addEventListener('pointerdown',()=>{cancelAnimationFrame(cuadro);desde=+r.value;salto=null});
+  r.addEventListener('input',()=>{
     cancelAnimationFrame(cuadro);
-    mueve(paso(t));
-    const y=yPuntero(e);
-    dif=Math.abs(y-yDe(t))<26?y-centro(t):0;
-    c.setPointerCapture(e.pointerId);
-    arrastra(e);
+    const v=+r.value,u=TOT/(r.clientWidth-42);
+    if(salto===null){origen=v;salto=Math.abs(v-desde)<=21*u?v-desde:0}
+    muestra(Math.round(v-salto*Math.max(0,1-Math.abs(v-origen)/(60*u))));
   });
-  c.addEventListener('pointermove',arrastra);
-  c.addEventListener('lostpointercapture',()=>dif=null);
-  c.addEventListener('keydown',e=>{
+  r.addEventListener('keydown',e=>{
     const n={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];
     if(!n)return;
     e.preventDefault();
     cancelAnimationFrame(cuadro);
-    const i=PARADAS.indexOf(paso(t))+n*(c===carriles[0]?1:-1);
-    if(i in PARADAS)mueve(PARADAS[i]);
+    const s=PARADAS[PARADAS.indexOf(t)+n];
+    if(s!==undefined)muestra(s,s);
   });
 }
-const regresa=$('#regresa');
-regresa.setAttribute('transform',`translate(195 ${yDe(INI)})`);
-function vuelve(){
+$('#regresa').addEventListener('click',()=>{
   cancelAnimationFrame(cuadro);
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return mueve(INI);
-  const de=t,t0=performance.now();
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return muestra(INI);
+  const de=+rangos[0].value,t0=performance.now();
   (function anda(){
-    const u=Math.min(1,(performance.now()-t0)/450),v=de+(INI-de)*(1-(1-u)**3);
-    mueve(u<1?paso(v):INI,yDe(v));
+    const u=Math.min(1,(performance.now()-t0)/450);
+    muestra(Math.round(de+(INI-de)*(1-(1-u)**3)));
     if(u<1)cuadro=requestAnimationFrame(anda);
   })();
-}
-regresa.addEventListener('click',vuelve);
-regresa.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();vuelve()}});
-mueve(INI);
+});
+muestra(INI);
 
 const dice=$('#dice');
 for(const b of $$('[data-p]'))b.addEventListener('click',()=>{
